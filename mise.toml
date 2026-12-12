@@ -49,3 +49,8 @@ include=~/.config/foot/dotfiles.ini
 # Alacritty takes imports from a list that applies before the file itself.
 # A merge replaces the whole list, so the Omarchy layer swaps in its own.
 "~/.config/alacritty/alacritty.toml/dotfiles" = { source = "alacritty/import.toml", merge = true }
+
+# Zed and omazed both write to Zed's settings, so it stays the machine's own
+# file too. The shared keys merge into it. Font sizes are shared; themes and
+# font faces stay per machine.
+"~/.config/zed/settings.json/dotfiles" = { source = "zed/settings.jsonc", merge = true, format = "jsonc" }
