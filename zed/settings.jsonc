@@ -1,0 +1,174 @@
+// Zed settings shared by every machine. mise merges these keys into
+// ~/.config/zed/settings.json, which stays the machine's own file: Zed and
+// omazed write to it. Left to each machine: themes, fonts (family, weight,
+// features), agent models and permissions, agent servers, and trust settings.
+//
+// Objects merge key by key; arrays replace the machine's value whole. A key
+// removed here stays in the machine's file until removed there too.
+{
+  // Extensions the settings below depend on (oxfmt, typescript-ls).
+  "auto_install_extensions": {
+    "oxc": true,
+    "tsgo": true
+  },
+
+  "base_keymap": "Cursor",
+  "restore_on_startup": "launchpad",
+  "cli_default_open_behavior": "existing_window",
+  "close_on_file_delete": true,
+  "diff_view_style": "unified",
+  "use_system_prompts": false,
+
+  // Editing
+  "format_on_save": "on",
+  "autosave": { "after_delay": { "milliseconds": 600 } },
+  "soft_wrap": "none",
+  "hard_tabs": false,
+
+  // Look
+  "buffer_font_size": 16.0,
+  "buffer_line_height": "standard",
+  "colorize_brackets": true,
+  "indent_guides": {
+    "background_coloring": "disabled",
+    "coloring": "indent_aware"
+  },
+  "minimap": {
+    "show": "never",
+    "thumb": "hover",
+    "thumb_border": "left_open"
+  },
+  "scrollbar": { "show": "auto" },
+
+  // Chrome
+  "toolbar": { "code_actions": false },
+  "debugger": { "button": false },
+  "search": { "button": false },
+  "status_bar": { "cursor_position_button": false },
+  "title_bar": {
+    "show_menus": false,
+    "show_branch_status_icon": true
+  },
+  "tab_bar": { "show_pinned_tabs_in_separate_row": false },
+  "tabs": {
+    "file_icons": true,
+    "git_status": true
+  },
+
+  // Panels: the agent on the left, everything else on the right.
+  "project_panel": {
+    "dock": "right",
+    "starts_open": false,
+    "hide_root": true,
+    "hide_hidden": true,
+    "hide_gitignore": true,
+    "auto_fold_dirs": false,
+    "file_icons": true,
+    "folder_indicator": "icon",
+    "bold_folder_labels": false,
+    "git_status": false,
+    "git_status_indicator": true,
+    "indent_guides": { "show": "never" },
+    "scrollbar": { "show": "auto" }
+  },
+  "outline_panel": {
+    "dock": "right",
+    "button": false
+  },
+  "git_panel": {
+    "dock": "right",
+    "group_by": "staging",
+    "file_icons": false
+  },
+  "collaboration_panel": { "dock": "right" },
+  "agent": {
+    "dock": "left",
+    "message_editor_min_lines": 4,
+    "thinking_display": "auto",
+    "play_sound_when_agent_done": "when_hidden"
+  },
+
+  // Language servers
+  "diagnostics": {
+    "inline": { "enabled": true },
+    "lsp_pull_diagnostics": { "enabled": true }
+  },
+  "inlay_hints": {
+    "enabled": false,
+    "show_background": false
+  },
+  "code_lens": "off",
+  "semantic_tokens": "combined",
+  "document_symbols": "on",
+  "document_folding_ranges": "on",
+  "lsp_document_colors": "inlay",
+
+  // Terminal: zsh, as in the other terminals this repo configures.
+  "terminal": {
+    "shell": { "program": "zsh" },
+    "font_size": 16.0,
+    "cursor_shape": "bar",
+    "blinking": "on",
+    "button": false,
+    "toolbar": { "breadcrumbs": false }
+  },
+
+  // Formatting goes through oxfmt (the oxc extension), never prettier.
+  // TypeScript runs typescript-ls (the tsgo extension) instead of vtsls.
+  "languages": {
+    "CSS": {
+      "prettier": { "allowed": false },
+      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    },
+    "HTML": {
+      "prettier": { "allowed": false },
+      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    },
+    "JavaScript": {
+      "prettier": { "allowed": false },
+      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    },
+    "JSON": {
+      "prettier": { "allowed": false },
+      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    },
+    "JSONC": {
+      "prettier": { "allowed": false },
+      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    },
+    "Markdown": {
+      "prettier": { "allowed": false },
+      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    },
+    "YAML": {
+      "format_on_save": "on",
+      "prettier": { "allowed": false },
+      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    },
+    "TypeScript": {
+      "language_servers": [
+        "typescript-ls",
+        "!eslint",
+        "!vtsls",
+        "!typescript-language-server",
+        "..."
+      ],
+      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    },
+    "TSX": {
+      "use_on_type_format": false,
+      "inlay_hints": {
+        "show_background": false,
+        "show_parameter_hints": true
+      },
+      "language_servers": [
+        "typescript-ls",
+        "!eslint",
+        "!vtsls",
+        "!typescript-language-server",
+        "..."
+      ],
+      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    }
+  }
+}

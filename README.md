@@ -1,7 +1,7 @@
 # dotfiles
 
-My shell and terminal setup: zsh, git, bat, delta, oh-my-posh, and small
-includes for Ghostty, kitty, foot, and Alacritty.
+My shell and terminal setup: zsh, git, bat, delta, oh-my-posh, small
+includes for Ghostty, kitty, foot, and Alacritty, and shared Zed settings.
 
 [mise](https://mise.jdx.dev) does all the work. It installs the packages and
 tools, clones the zsh plugins, and links the files into place. There is no
@@ -81,6 +81,12 @@ adopts them as they are.
   `dotfiles.*` file. That way Omarchy or the machine can keep managing the
   main file, and the dotfiles settings still win. If a config is missing,
   mise creates it holding just the include.
+- **Zed's settings stay the machine's own too.** Zed and omazed both write
+  to `~/.config/zed/settings.json`, so mise merges the shared keys from
+  `zed/settings.jsonc` into it instead of replacing it. Font sizes are shared;
+  themes, font family and weight, agent models and permissions, and trust
+  settings stay per machine. A key removed from the repo file stays in the
+  machine's file until you delete it there.
 - **Two layers.** `mise.toml` is the base for any Linux machine.
   `mise.omarchy.toml` loads on top of it when `MISE_ENV` includes `omarchy`.
   It adds Omarchy's shell environment, `EDITOR`/`BROWSER` launchers, the bun
@@ -106,5 +112,6 @@ zsh/ git/ bat/ omp/     shell, git, pager, and prompt
 mise/                   global tool list
 ghostty/ kitty/ foot/   terminal includes
 alacritty/
+zed/                    Zed settings merged into the machine's file
 omarchy/                files only the Omarchy layer deploys
 ```
