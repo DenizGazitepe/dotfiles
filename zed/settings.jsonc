@@ -23,7 +23,6 @@
   "format_on_save": "on",
   "autosave": { "after_delay": { "milliseconds": 600 } },
   "soft_wrap": "none",
-  "hard_tabs": false,
 
   // Look
   "buffer_font_size": 16.0,
