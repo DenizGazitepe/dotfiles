@@ -136,7 +136,11 @@ if (( $+commands[eza] )); then
 fi
 
 alias ff="fzf --preview 'bat --style=numbers --color=always {}'"
-alias eff='${=EDITOR} "$(ff)"'
+unalias eff 2>/dev/null
+eff() {
+  local file
+  file=$(ff) && [[ -n $file ]] && ${=EDITOR} "$file" "$@"
+}
 sff() {
   if (( $# == 0 )); then
     echo "Usage: sff <destination> (e.g. sff host:/tmp/)"
@@ -175,7 +179,6 @@ alias ....='cd ../../..'
 
 # Tools
 alias c='opencode --auto'
-alias ca='cursor-agent --force --approve-mcps'
 alias cx='printf "\033[2J\033[3J\033[H" && claude --permission-mode auto'
 alias cy='codex --approve-for-me'
 alias d='docker'
