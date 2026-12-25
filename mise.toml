@@ -54,3 +54,10 @@ include=~/.config/foot/dotfiles.ini
 # file too. The shared keys merge into it. Font sizes are shared; themes and
 # font faces stay per machine.
 "~/.config/zed/settings.json/dotfiles" = { source = "zed/settings.jsonc", merge = true, format = "jsonc" }
+
+# Coding agents: keep at least six months of history. Both apps write to their
+# settings, so only these keys merge in. Claude Code deletes transcripts after
+# 30 days by default; Antigravity keeps only the last 2000 prompts (-1 keeps
+# all). Codex, OpenCode, Copilot, and Pi don't expire conversations.
+"~/.claude/settings.json/dotfiles" = { source = "claude/settings.json", merge = true }
+"~/.gemini/antigravity-cli/settings.json/dotfiles" = { source = "antigravity/settings.json", merge = true }

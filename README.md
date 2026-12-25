@@ -87,6 +87,10 @@ adopts them as they are.
   themes, font family and weight, agent models and permissions, and trust
   settings stay per machine. A key removed from the repo file stays in the
   machine's file until you delete it there.
+- **Coding agents keep their history.** Claude Code deletes transcripts after
+  30 days by default and Antigravity keeps only the last 2000 prompts. mise
+  merges one key into each app's settings: a year for Claude Code, no limit
+  for Antigravity. The rest of both files stays the machine's own.
 - **Two layers.** `mise.toml` is the base for any Linux machine.
   `mise.omarchy.toml` loads on top of it when `MISE_ENV` includes `omarchy`.
   It adds Omarchy's shell environment, `EDITOR`/`BROWSER` launchers, the bun
@@ -113,5 +117,6 @@ mise/                   global tool list
 ghostty/ kitty/ foot/   terminal includes
 alacritty/
 zed/                    Zed settings merged into the machine's file
+claude/ antigravity/    history retention merged into each agent's settings
 omarchy/                files only the Omarchy layer deploys
 ```
